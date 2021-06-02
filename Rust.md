@@ -36,3 +36,30 @@ impl<T: OtherTrait> MyTrait for T {
 ## Trait visibility
 
 The functions in a trait inherit the visibility of the trait
+
+## Clone vs Copy
+
+* [`Copy` docs](https://doc.rust-lang.org/std/marker/trait.Copy.html)  
+* [`Clone` docs](https://doc.rust-lang.org/std/clone/trait.Clone.html)
+
+`Copy` is implemented by types that can be duplicated by copying bits. They are *implicit*.
+
+```rust
+// From the docs
+
+#[derive(Debug, Copy, Clone)]
+struct Foo;
+
+let x = Foo;
+
+let y = x;
+
+// `y` is a copy of `x`
+
+// We can still access x here since the value was not moved
+println!("{:?}", x);
+```
+
+A type can be implement `Copy` if all its component types implement `Copy`. Any type that implements `Copy` must also implement `Clone` as `Clone` is a supertrait of `Copy`
+
+`Clone` is necessary when some data needs to be copied *safely*. An example is `String` - in this case, if there is a copy, the pointer to the underlying buffer is copied meaning there are two owners of the data. This is a source of bugs. Instead, we need to copy the underlying data. This is where `Clone` is useful.
