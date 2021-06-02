@@ -63,3 +63,9 @@ println!("{:?}", x);
 A type can be implement `Copy` if all its component types implement `Copy`. Any type that implements `Copy` must also implement `Clone` as `Clone` is a supertrait of `Copy`
 
 `Clone` is necessary when some data needs to be copied *safely*. An example is `String` - in this case, if there is a copy, the pointer to the underlying buffer is copied meaning there are two owners of the data. This is a source of bugs. Instead, we need to copy the underlying data. This is where `Clone` is useful.
+
+Using `Clone` is explicit - we have to call it.
+
+```rust
+x.clone()
+```
