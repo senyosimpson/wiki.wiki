@@ -73,3 +73,29 @@ let x_clone = x.clone()
 ```
 
 ## Supertraits
+
+## Git dependencies using Cargo
+
+[Linkerd proxy]: https://github.com/linkerd/linkerd2-proxy
+
+Dependencies can be fetched directly from Git
+
+```toml
+[dependencies]
+rand = { git = "https://github.com/rust-lang-nursery/rand" }
+```
+This will use the default branch. You can also specify the keys `branch`, `tag`, `rev` to be more specific.
+
+```toml
+[dependencies]
+rand = { git = "https://github.com/rust-lang-nursery/rand" branch = "next" }
+```
+
+You can also fetch sub-crates. This is done by naming the dependency by the name of the sub-crate. Let's look at the [Linkerd proxy]. The sub-crate we are interested in is [`linkerd-signal`](https://github.com/linkerd/linkerd2-proxy/tree/main/linkerd/signal). If we look at its `Cargo.toml`, we see the name is `linkerd-signal`. To use that sub-crate
+
+```toml
+[dependencies]
+linkerd-signal = { git = "https://github.com/linkerd/linkerd2-proxy.git" }
+```
+
+Notice how the Git path still points to the top-level repository. Cargo will sort out the rest for you.
