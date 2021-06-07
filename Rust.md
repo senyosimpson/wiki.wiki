@@ -99,3 +99,8 @@ linkerd-signal = { git = "https://github.com/linkerd/linkerd2-proxy.git" }
 ```
 
 Notice how the Git path still points to the top-level repository. Cargo will sort out the rest for you.
+
+## Setting vector lengths
+
+
+I do not understand this well yet - my mental model is not well developed. You can force the length of a vector to change by using [`set_len`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.set_len). This is useful in cases where the vector is a buffer for some other code, common in FFI. Why this is necessary I'm not yet sure but without it, the vector's length is not updated.
