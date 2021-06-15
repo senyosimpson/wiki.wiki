@@ -104,3 +104,22 @@ Notice how the Git path still points to the top-level repository. Cargo will sor
 
 
 I do not understand this well yet - my mental model is not well developed. You can force the length of a vector to change by using [`set_len`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.set_len). This is useful in cases where the vector is a buffer for some other code, common in FFI. Why this is necessary I'm not yet sure but without it, the vector's length is not updated.
+
+## Implementing traits on generic parameters
+
+Often times, we want to implement a trait over a set of behaviour. Something like
+
+```rust
+impl<T> MyTrait for T where T: Send + Sync
+```
+An interesting caveat here is that once you can "basically" only do it once. If you try and implement your trait over another set of behaviour
+
+```rust
+impl<T> MyTrait for T where T: Clone + Copy
+```
+you're likely to get a conflicting implementations error. Why? Because you cannot guarantee a type `T` has not implemented all of the traits specified. If it has, it will then have conflicting behaviour. The simplest solution is to do
+
+```rust
+impl<T> MyTrait for T where T: Send + Sync + Clone + Copy
+```
+however this might not actually serve your design needs. It also enforces a contract you may not want to enforce (i.e that it implements all those 4 traits). Often times, the way around that is to implement the trait for that specific type. Outside of that, I am not yet sure what the solution is - possibly just better design.
