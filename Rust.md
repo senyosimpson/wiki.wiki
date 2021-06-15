@@ -117,7 +117,7 @@ An interesting caveat here is that you can "basically" only do it once. If you t
 ```rust
 impl<T> MyTrait for T where T: Clone + Copy
 ```
-you're likely to get a conflicting implementations error. Why? Because you cannot guarantee a type `T` has not implemented all of the traits specified. If it has, it will then have conflicting behaviour. The simplest solution is to do
+you're likely to get a conflicting implementations error. Why? Because you cannot guarantee a type `T` has not implemented all of the traits specified. If it has, it will then have conflicting implementations i.e should it use the implementation for `Send + Sync` or `Clone + Copy`. The simplest solution is to do
 
 ```rust
 impl<T> MyTrait for T where T: Send + Sync + Clone + Copy
