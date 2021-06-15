@@ -112,7 +112,7 @@ Often times, we want to implement a trait over a set of behaviour. Something lik
 ```rust
 impl<T> MyTrait for T where T: Send + Sync
 ```
-An interesting caveat here is that once you can "basically" only do it once. If you try and implement your trait over another set of behaviour
+An interesting caveat here is that you can "basically" only do it once. If you try and implement your trait over another set of behaviour
 
 ```rust
 impl<T> MyTrait for T where T: Clone + Copy
