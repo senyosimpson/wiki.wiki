@@ -12,17 +12,17 @@ This is when memory is freed twice. This causes undefined behaviour.
 
 ### Rough Note - Non blocking sockets
 
-Using `ioctl`
+Using `ioctl` - [source](https://github.com/rust-lang/rust/blob/cb3c4ee7187b045683cb9b86135dbbb766471091/library/std/src/sys/unix/net.rs#L393)
 ```
 libc::ioctl(*self.as_inner(), libc::FIONBIO, &mut nonblocking)
 ```
 
-Using SOCK_NONBLOCK
+Using SOCK_NONBLOCK - [source](https://github.com/tokio-rs/mio/blob/441367ba70b78989f4de577917f6e8ddfd744063/src/sys/unix/net.rs#L25)
 ```
 let socket_type = socket_type | libc::SOCK_NONBLOCK | libc::SOCK_CLOEXEC;
 ```
 
-Using a file descriptor
+Using a file descriptor - [source](https://github.com/smol-rs/async-io/blob/1634117d206e6fa73647be90c1a42676f24115d3/src/lib.rs#L531-L539)
 
 ```
 let mut res = libc::fcntl(fd, libc::F_GETFL);
