@@ -149,7 +149,7 @@ We can utilise this within a trait to create traits with async functions
 
 ```rust
 trait MyTrait {
-    type Output;
+    type Output: Future<Output = io::Result<()>>; // This bounds the type
     fn my_fn() -> Future<Self::Output>
 }
 ```
