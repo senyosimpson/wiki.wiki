@@ -123,3 +123,33 @@ you're likely to get a conflicting implementations error. Why? Because you canno
 impl<T> MyTrait for T where T: Send + Sync + Clone + Copy
 ```
 however this might not actually serve your design needs. It also enforces a contract you may not want to enforce (i.e that it implements all those 4 traits). Often times, the way around that is to implement the trait for that specific type. Outside of that, I am not yet sure what the solution is - possibly just better design.
+
+## Async traits
+
+Currently it is not possible to set async functions within a trait. The below code snippet is not valid
+
+```rust
+trait MyTrait {
+    pub async fn my_fn() -> u8 {}
+}
+```
+
+Fortunately, we can get around this. In a function signature `async`, amongst other things, automatically converts your function to have a Future as an output.
+
+```rust
+async fn my_fn() -> u8 {}
+```
+is the same as
+
+```rust
+fn my_fn() -> Future<Output = u8>
+```
+
+We can utilise this within a trait to create traits with async functions
+
+```rust
+trait MyTrait {
+    type Output;
+    fn my_fn() -> Future<Self::Output>
+}
+```
