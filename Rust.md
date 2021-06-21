@@ -153,3 +153,7 @@ trait MyTrait {
     fn my_fn() -> Future<Self::Output>
 }
 ```
+
+## Pinning
+
+https://rust-lang.github.io/async-book/04_pinning/01_chapter.html
