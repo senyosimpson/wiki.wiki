@@ -32,6 +32,30 @@ impl<T: OtherTrait> MyTrait for T {
 }
 ```
 
+## `'static` as a trait bound
+
+As a trait bound, `'static` means the type does not contain any non-static references. This means that a function can hold the type for as long as it needs and it will not become invalid unless *it* drops it. Owned data always contains a `'static` lifetime bound - the function taking ownership guarantees the type will be valid as long as it is valid. References to owned data usually do not contain a `'static` life bound however.
+
+```rust
+fn print(input: impl Debug + 'static) {
+    println!("'static value passed in is: {:?}", input);
+}
+
+fn run() {
+    // i is owned and contains no references, thus it's 'static.
+    // we know the function `print` can hold onto the type as long
+    // it needs to since it owns it.
+    let i = 5;
+    print(i);
+
+    // &i only has the lifetime defined by the scope of
+    // run(), so it's not 'static. Once `run` goes out of
+    // scope, the function type becomes invalid.
+    print(&i);
+}
+``` 
+
+
 ## Trait visibility
 
 The functions in a trait inherit the visibility of the trait
