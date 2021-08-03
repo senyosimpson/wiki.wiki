@@ -178,6 +178,29 @@ trait MyTrait {
 }
 ```
 
+## Sync and Send
+
+Grabbed this from the [Rustonomicon](https://doc.rust-lang.org/nomicon/send-and-sync.html)
+
+* A type is `Send` if it is safe to send it to another thread.
+* A type is `Sync` if it is safe to share between threads (T is `Sync` if and only if &T is `Send`)
+
+Both these traits are
+
+* autotraits - They are automatically implemented if a type is composed entirely of types that are `Send` and `Sync` 
+* marker traits - They have no associated functions. Their purpose is to guarantee that the code upholds the above two conditions
+* unsafe - They are unsafe to implement
+
+You can implement them for your type as follows
+
+```rust
+
+struct Foo;
+
+unsafe impl Send for Foo {}
+unsafe impl Sync for Foo {}
+```
+
 ## Pinning
 
 https://rust-lang.github.io/async-book/04_pinning/01_chapter.html
