@@ -188,7 +188,7 @@ Grabbed this from the [Rustonomicon](https://doc.rust-lang.org/nomicon/send-and-
 Both these traits are
 
 * autotraits - They are automatically implemented if a type is composed entirely of types that are `Send` and `Sync` 
-* marker traits - They have no associated functions. Their purpose is to guarantee that the code upholds the above two conditions
+* marker traits - They have no associated functions. Their purpose is to inform that the types are guaranteed to uphold the above two conditions
 * unsafe - They are unsafe to implement
 
 You can implement them for your type as follows
