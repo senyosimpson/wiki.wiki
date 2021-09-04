@@ -1,5 +1,3 @@
-# Rust
-
 A collection of notes on Rust
 
 ***
