@@ -204,3 +204,100 @@ unsafe impl Sync for Foo {}
 ## Pinning
 
 https://rust-lang.github.io/async-book/04_pinning/01_chapter.html
+
+## State Machines
+
+Rust is able to represent state machines quite elegantly. Due to its type system, you can make sure invariants are upheld through the design. For a walkthrough of this, checkout [this blog post](https://hoverbear.org/blog/rust-state-machine-pattern/). Examples take inspiration from it.
+
+To use a real life example, we can do some basic modeling of [Raft](https://raft.github.io/) (no knowledge needed). A node in a Raft cluster can be in one of 3 states:
+
+* Candidate
+* Follower
+* Leader
+
+The possible transitions are:
+
+* Follower -> Candidate
+* Candidate -> Leader
+* Candidate -> Follower
+* Leader -> Follower
+
+Therefore the only invalid state transition is: Follower -> Leader.
+
+Now we can start modeling this. We have a struct `Node` that represents a node in the cluster
+
+```rust
+struct Node<S> {
+  ...
+  state: S
+}
+```
+`S` is a generic parameter over the possible states. Our states are also structs
+
+```rust
+struct Follower; // In reality, these are likely to hold some data
+struct Candidate;
+struct Leader;
+```
+
+In Raft, all nodes start in the `Follower` state. We can define a function `new` for that state *only*.
+
+```rust
+impl Node<Follower> {
+  pub fn new() -> Node<Follower> {
+    ..
+    state: Follower {}
+  }
+}
+```
+
+We can initialise this like so
+
+```rust
+let follower = Node::<Follower>::new();
+```
+
+The important thing is that we can't do this for other states! If we do
+
+```rust
+let leader = Node::<Leader>::new();
+```
+
+we will get an error because we haven't defined the function `new` for `Node<Leader>`. This is super sweet! The next thing we need to be able to do is have state transitions enforceable by the compiler. We can do this using the `From` trait. If we want to transition from `Follower` to `Candidate` we can implement `From` for it.
+
+```rust
+impl From<Node<Follower>> for Node<Candidate> {
+  fn from(state: Node<Follower>) -> Node<Candidate> {
+    let candidate = Node {
+      ..
+      state: Candidate
+    }
+    candidate
+  }
+}
+```
+
+We can use it as such
+
+```rust
+let follower = Node { state: Follower {}}
+let candidate = Node::<Candidate>::from(follower);
+```
+
+Now we've gotten the type system on our side! If we don't implement `From` for Follower -> Leader, doing
+
+```rust
+let leader = Node::<Leader>::from(follower);
+```
+
+will cause a compilation error. Niiiice!
+
+
+
+
+
+
+
+
+
+
